@@ -19,13 +19,13 @@ pip install -r requirements.txt
 
 | Komanda -> Šta radi
 
-| `python main.py encrypt --mode cbc --in file.txt --out file.enc` -> šifruje fajl 
+| `./main encrypt --mode cbc --in file.txt --out file.enc` -> šifruje fajl 
     (`--mode` je ecb, cbc ili ctr); bez `--key` pravi i ispisuje nasumičan ključ
-| `python main.py decrypt --mode cbc --key <32_hex_znaka> --in file.enc --out file_nazad.txt` -> dešifruje fajl
-| `python main.py test-patterns` -> tačke 1-2
-| `python main.py test-error` -> tačka 3
-| `python main.py bmp photo.bmp` -> tačka 4, pravi `photo_ecb.bmp` i `photo_ctr.bmp`
-| `python main.py benchmark` -> tačka 5
+| `./main decrypt --mode cbc --key <32_hex_znaka> --in file.enc --out file_nazad.txt` -> dešifruje fajl
+| `./main test-patterns` -> tačke 1-2
+| `./main test-error` -> tačka 3
+| `./main bmp photo.bmp` -> tačka 4, pravi `photo_ecb.bmp` i `photo_ctr.bmp`
+| `./main benchmark` -> tačka 5
 
 PRIMER: python main.py encrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.txt --out file.enc
         python main.py decrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.enc --out file_nazad.txt
