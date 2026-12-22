@@ -10,25 +10,20 @@ logika sva tri režima je samostalno implementirana.
 - `photo.bmp` : BMP slika za tačku 4
 - `requirements.txt` : `pycryptodome`
 
-# Pokretanje
-```
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
 
+
+# Pokretanje
 | Komanda -> Šta radi
 
-| `./main encrypt --mode cbc --in file.txt --out file.enc` -> šifruje fajl 
-    (`--mode` je ecb, cbc ili ctr); bez `--key` pravi i ispisuje nasumičan ključ
-| `./main decrypt --mode cbc --key <32_hex_znaka> --in file.enc --out file_nazad.txt` -> dešifruje fajl
-| `./main test-patterns` -> tačke 1-2
-| `./main test-error` -> tačka 3
-| `./main bmp photo.bmp` -> tačka 4, pravi `photo_ecb.bmp` i `photo_ctr.bmp`
-| `./main benchmark` -> tačka 5
+| `./main.exe encrypt --mode cbc --in file.txt --out file.enc` -> šifruje fajl (`--mode` je ecb, cbc ili ctr); bez `--key` pravi i ispisuje nasumičan ključ
+| `./main.exe decrypt --mode cbc --key <32_hex_znaka> --in file.enc --out file_nazad.txt` -> dešifruje fajl
+| `./main.exe test-patterns` -> tačke 1-2
+| `./main.exe test-error` -> tačka 3
+| `./main.exe bmp photo.bmp` -> tačka 4, pravi `photo_ecb.bmp` i `photo_ctr.bmp`
+| `./main.exe benchmark` -> tačka 5
 
-PRIMER: python main.py encrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.txt --out file.enc
-        python main.py decrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.enc --out file_nazad.txt
+PRIMER: ./main.exe encrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.txt --out file.enc
+        ./main.exe decrypt --mode cbc --key cafebabe12345678901234567890abcd --in file.enc --out file_nazad.txt
 
 Ključ je 32 heksadecimalna znaka (16 bajtova). U CBC režimu se IV (16 bajtova),
 a u CTR režimu nonce (8 bajtova), upisuje na početak šifrovanog fajla.
@@ -39,7 +34,7 @@ Spisak svih komandi: `python main.py --help`.
 
 
 
-# Analiza
+# Analiza i odgovori
 
 1. - 2. Identični blokovi. Plaintext je 100 identičnih blokova.
 - ECB: 101 blok, 2 jedinstvena (100 istih + padding blok). Isti plaintext blok uvek daje isti šifrat.
